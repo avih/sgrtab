@@ -160,7 +160,11 @@ info) ESC=$(printf \\033)
     print_var_line "Dim (2)" 2
     print_var_line "Conceal (8)" 8
 
-    v2q() { q=$(($1<48 ? 0 : $1<115 ? 1 : ($1-35)/40  )); }  # 0-255 -> 0-5
+    v2q() {  # 0-255 -> 0-5
+        if   [ $1 -lt  48 ]; then q=0
+        elif [ $1 -lt 115 ]; then q=1
+        else q=$(( ($1-35)/40)); fi
+    }
     printf "%${ylen}s " "256 colors (38/48;5;N)"
     i=0 out=
     while [ $i -lt 45 ]; do
